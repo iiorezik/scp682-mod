@@ -84,7 +84,7 @@ public final class Containment {
         Scp682State state = Scp682State.get(world.getServer());
         if (!state.captured) return false;
         Entity entity = net.minecraft.entity.EntityType
-                .loadEntityFromNbt(state.data, world, SpawnReason.EVENT).orElse(null);
+                .loadEntityWithPassengers(state.data, world, SpawnReason.EVENT, e -> e);
         if (!(entity instanceof Scp682Entity scp)) return false;
         scp.refreshPositionAndAngles(x, y, z, scp.getYaw(), 0);
         scp.setVelocity(0, 0, 0);
