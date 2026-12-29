@@ -15,6 +15,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
+import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
@@ -51,7 +52,7 @@ public final class Containment {
         world.spawnEntity(entity);
     }
 
-    public static void capture(Scp682Entity entity, PlayerEntity player) {
+    public static void capture(Scp682Entity entity, PlayerEntity player, Hand hand) {
         MinecraftServer server = player.getServer();
         Scp682State state = Scp682State.get(server);
         if (state.captured || entity.isRemoved()) return;
@@ -70,7 +71,13 @@ public final class Containment {
         NbtCompound tag = new NbtCompound();
         tag.putInt("capture", state.captureId);
         filled.set(DataComponentTypes.CUSTOM_DATA, NbtComponent.of(tag));
-        player.getInventory().offerOrDrop(filled);
+        ItemStack empty = player.getStackInHand(hand);
+        if (empty.getCount() == 1) {
+            player.setStackInHand(hand, filled);
+        } else {
+            empty.decrement(1);
+            player.getInventory().offerOrDrop(filled);
+        }
     }
 
     /** true, если в этой клетке всё ещё сидит SCP-682. */

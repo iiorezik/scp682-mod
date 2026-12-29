@@ -134,7 +134,7 @@ public class Scp682Entity extends PathAwareEntity {
 
         if (target != null) {
             getLookControl().lookAt(target, 30, 30);
-            if (attackCooldown == 0 && getBoundingBox().expand(1.8, 0.7, 1.8).intersects(target.getBoundingBox())
+            if (attackCooldown == 0 && getBoundingBox().expand(1.2, 0.6, 1.2).intersects(target.getBoundingBox())
                     && canSee(target)) {
                 attackCooldown = 30;
                 world.sendEntityStatus(this, ATTACK);
@@ -147,6 +147,9 @@ public class Scp682Entity extends PathAwareEntity {
     private boolean isPrey(LivingEntity e) {
         if (e == this || !e.isAlive() || e instanceof ArmorStandEntity || e instanceof Scp682Entity) return false;
         if (e instanceof PlayerEntity p && (p.isCreative() || p.isSpectator())) return false;
+        // того, кто держит пустую клетку, она не трогает, иначе её не поймать
+        if (e instanceof PlayerEntity p && (p.getMainHandStack().isOf(Scp682Mod.CAGE)
+                || p.getOffHandStack().isOf(Scp682Mod.CAGE))) return false;
         return home == null || home.getSquaredDistance(e.getBlockPos()) <= HOME_RADIUS * HOME_RADIUS;
     }
 

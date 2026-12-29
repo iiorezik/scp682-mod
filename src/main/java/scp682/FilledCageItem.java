@@ -22,10 +22,9 @@ public class FilledCageItem extends Item {
         if (!Containment.isActive(world.getServer(), stack)) return ActionResult.FAIL;
         BlockPos pos = context.getBlockPos().offset(context.getSide());
         double x = pos.getX() + 0.5, y = pos.getY(), z = pos.getZ() + 0.5;
-        if (!world.isSpaceEmpty(new Box(x - 0.7, y, z - 0.7, x + 0.7, y + 1.6, z + 0.7))) return ActionResult.FAIL;
+        if (!world.isSpaceEmpty(new Box(x - 0.95, y, z - 0.95, x + 0.95, y + 1.8, z + 0.95))) return ActionResult.FAIL;
         if (!Containment.release(world, x, y, z)) return ActionResult.FAIL;
-        stack.decrement(1);
-        context.getPlayer().getInventory().offerOrDrop(new ItemStack(Scp682Mod.CAGE));
+        context.getPlayer().setStackInHand(context.getHand(), new ItemStack(Scp682Mod.CAGE));
         return ActionResult.SUCCESS;
     }
 
