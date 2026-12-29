@@ -18,6 +18,7 @@ import scp682.Scp682Entity;
 import scp682.Scp682Mod;
 
 public class Scp682Renderer extends EntityRenderer<Scp682Entity, Scp682RenderState> {
+    private static final float SCALE = 7.0f / 4.2f; // размер модели
     private static final Identifier TEXTURE = Scp682Mod.id("textures/entity/scp682.png");
     private Mesh mesh;
     private float[][] skinned;
@@ -25,7 +26,7 @@ public class Scp682Renderer extends EntityRenderer<Scp682Entity, Scp682RenderSta
 
     public Scp682Renderer(EntityRendererFactory.Context context) {
         super(context);
-        this.shadowRadius = 1.0f;
+        this.shadowRadius = 1.7f;
     }
 
     @Override
@@ -54,7 +55,7 @@ public class Scp682Renderer extends EntityRenderer<Scp682Entity, Scp682RenderSta
             state.frame = state.animation == Mesh.ATTACK ? since * 2 : since;
         } else if (entity.moveSpeed > 0.015f) {
             state.animation = entity.moveSpeed > 0.14f ? Mesh.RUN : Mesh.WALK;
-            state.frame = MathHelper.lerp(tickDelta, entity.prevWalkDistance, entity.walkDistance) * 14;
+            state.frame = MathHelper.lerp(tickDelta, entity.prevWalkDistance, entity.walkDistance) * 14 / SCALE;
         } else {
             state.animation = Mesh.IDLE;
             state.frame = entity.age + tickDelta;
@@ -63,7 +64,7 @@ public class Scp682Renderer extends EntityRenderer<Scp682Entity, Scp682RenderSta
 
     @Override
     public Box getBoundingBox(Scp682Entity entity) {
-        return super.getBoundingBox(entity).expand(2.5, 1.0, 2.5);
+        return super.getBoundingBox(entity).expand(4.0, 1.5, 4.0);
     }
 
     private Mesh mesh() {
@@ -107,6 +108,7 @@ public class Scp682Renderer extends EntityRenderer<Scp682Entity, Scp682RenderSta
         pose(m, state.animation, state.frame);
         stack.push();
         stack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-state.bodyYaw));
+        stack.scale(SCALE, SCALE, SCALE);
         MatrixStack.Entry entry = stack.peek();
         VertexConsumer buffer = consumers.getBuffer(RenderLayer.getEntityCutoutNoCull(TEXTURE));
         // слой рисует четырёхугольники, поэтому третью вершину треугольника повторяем

@@ -30,7 +30,7 @@ public class Scp682Mod implements ModInitializer {
         RegistryKey<EntityType<?>> entityKey = RegistryKey.of(RegistryKeys.ENTITY_TYPE, id("scp682"));
         SCP682 = Registry.register(Registries.ENTITY_TYPE, entityKey,
                 EntityType.Builder.<Scp682Entity>create(Scp682Entity::new, SpawnGroup.MISC)
-                        .dimensions(0.9f, 1.2f).eyeHeight(0.9f).maxTrackingRange(10).makeFireImmune()
+                        .dimensions(1.4f, 1.6f).eyeHeight(1.2f).maxTrackingRange(10).makeFireImmune()
                         .build(entityKey));
         FabricDefaultAttributeRegistry.register(SCP682, Scp682Entity.createAttributes());
 

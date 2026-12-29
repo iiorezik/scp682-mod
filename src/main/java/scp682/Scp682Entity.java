@@ -127,14 +127,14 @@ public class Scp682Entity extends PathAwareEntity {
             setTarget(nearest);
             if (nearest != null) {
                 getNavigation().startMovingTo(nearest, 1.35);
-            } else if (home.getSquaredDistance(getBlockPos()) > 9) {
+            } else if (home.getSquaredDistance(getBlockPos()) > 16) {
                 getNavigation().startMovingTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 1.0);
             }
         }
 
         if (target != null) {
             getLookControl().lookAt(target, 30, 30);
-            if (attackCooldown == 0 && getBoundingBox().expand(1.3, 0.5, 1.3).intersects(target.getBoundingBox())
+            if (attackCooldown == 0 && getBoundingBox().expand(1.8, 0.7, 1.8).intersects(target.getBoundingBox())
                     && canSee(target)) {
                 attackCooldown = 30;
                 world.sendEntityStatus(this, ATTACK);
@@ -155,7 +155,7 @@ public class Scp682Entity extends PathAwareEntity {
         if (door == null) {
             if (age % 10 != 0) return;
             BlockPos center = getBlockPos();
-            for (BlockPos pos : BlockPos.iterate(center.add(-1, 0, -1), center.add(1, 1, 1))) {
+            for (BlockPos pos : BlockPos.iterate(center.add(-2, 0, -2), center.add(2, 2, 2))) {
                 if (world.getBlockState(pos).isIn(BlockTags.WOODEN_DOORS)) {
                     door = pos.toImmutable();
                     doorTicks = 0;
@@ -165,7 +165,7 @@ public class Scp682Entity extends PathAwareEntity {
             return;
         }
         BlockState state = world.getBlockState(door);
-        if (!state.isIn(BlockTags.WOODEN_DOORS) || door.getSquaredDistance(getBlockPos()) > 9) {
+        if (!state.isIn(BlockTags.WOODEN_DOORS) || door.getSquaredDistance(getBlockPos()) > 16) {
             world.setBlockBreakingInfo(getId(), door, -1);
             door = null;
             return;
