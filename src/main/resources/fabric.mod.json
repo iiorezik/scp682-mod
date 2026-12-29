@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "scp682",
+  "version": "1.0.0",
+  "name": "SCP-682",
+  "description": "SCP-682: неуязвимая рептилия и клетка для неё",
+  "environment": "*",
+  "entrypoints": { "main": ["scp682.Scp682Mod"], "client": ["scp682.client.Scp682Client"] },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.4", "java": ">=21", "fabric-api": "*" }
+}
